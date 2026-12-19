@@ -23,6 +23,7 @@ The full method is in [METHODOLOGY.md](METHODOLOGY.md).
 | [METHODOLOGY.md](METHODOLOGY.md) | The method: principles, the page, the rules |
 | [SKILL.md](SKILL.md) | The method as an AI-assistant skill (Agent Skills format) |
 | [template/index.html](template/index.html) | The Clear Pick page an assistant copies and fills in |
+| [examples/book-button/](examples/book-button/index.html) | A worked example: where should a Book button go, for a made-up yoga studio app |
 | [TRADEMARK.md](TRADEMARK.md) | How the Clear Pick™ name may be used |
 | [CHANGELOG.md](CHANGELOG.md) | Dated history |
 | [AUTHORS.md](AUTHORS.md) · [CITATION.cff](CITATION.cff) | Authorship and how to cite |

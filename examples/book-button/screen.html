@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harbor Yoga: Sunrise Flow</title>
+<!-- A made-up app screen for the Clear Pick™ demo. ?v=today | a | b picks the version; the data is the same in all three. -->
+<style>
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif;color:#1d2433;background:#f6f4ef}
+header{display:flex;align-items:center;gap:10px;padding:14px 18px;background:#fff;border-bottom:1px solid #e6e1d6}
+header b{font-size:17px}
+.hero{height:210px;background:linear-gradient(135deg,#f7b267,#f4845f 55%,#c0577a);display:flex;align-items:flex-end;padding:18px;color:#fff}
+.hero h1{margin:0;font-size:28px;line-height:1.1}
+.wrap{padding:18px}
+.titlerow{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.meta{color:#5b6475;margin:4px 0 16px}
+.card{background:#fff;border:1px solid #e6e1d6;border-radius:14px;padding:14px 16px;margin-bottom:12px}
+.card h2{font-size:15px;margin:0 0 6px}
+.card p{margin:0;color:#5b6475;font-size:15px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border:0;border-radius:12px;background:#2f6f5e;color:#fff;font:700 16px system-ui,sans-serif}
+.btn.wide{width:100%}
+.btn.small{min-height:40px;padding:0 16px;font-size:15px}
+.price{font-size:18px;font-weight:700}
+.bar{position:fixed;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:14px;padding:12px 18px 22px;background:#fff;border-top:1px solid #e6e1d6;box-shadow:0 -6px 18px rgba(0,0,0,.06)}
+body.a .wrap{padding-bottom:110px}
+</style>
+</head>
+<body>
+<header><b>Harbor Yoga</b></header>
+<div class="hero"><h1>Sunrise Flow</h1></div>
+<div class="wrap">
+  <div class="titlerow"><div><div class="price">$18</div></div><button class="btn small only-b">Book</button></div>
+  <p class="meta">Saturday 7:00 am · 60 min · with Maya R. · 4 spots left</p>
+  <div class="card"><h2>About this class</h2><p>A gentle, steady flow to wake the body: breath work, sun salutations and a long rest at the end. All levels welcome.</p></div>
+  <div class="card"><h2>Where</h2><p>Studio 2, 14 Wharf Street. Street parking after 6 am.</p></div>
+  <div class="card"><h2>What to bring</h2><p>Water and a towel. Mats are free to borrow.</p></div>
+  <div class="card"><h2>Cancelling</h2><p>Free up to 12 hours before the class starts.</p></div>
+  <button class="btn wide only-today">Book this class · $18</button>
+</div>
+<div class="bar only-a"><div><div class="price">$18</div><div style="color:#5b6475;font-size:14px">4 spots left</div></div><button class="btn">Book this class</button></div>
+<script>
+var v=(new URLSearchParams(location.search).get('v')||'today').toLowerCase();
+document.body.className=v;
+document.querySelectorAll('[class*="only-"]').forEach(function(el){if(!el.classList.contains('only-'+v))el.remove()});
+</script>
+</body>
+</html>
