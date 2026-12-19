@@ -1,0 +1,10 @@
+# Changelog
+
+## Unreleased
+
+- 2026-12-19: Packaged as a standalone repository: README, METHODOLOGY, platform-neutral SKILL, page template, TRADEMARK, AUTHORS, CITATION.
+
+## History before this repository
+
+- Early December 2026: John C. Newbury begins having AI assistants show every visible change as a "picker": the current screen (Today) beside rendered options A/B/C, one recommended, with a Save pick button. First used in Gopher Flow.
+- 2026-12-19: John C. Newbury names the method **Clear Pick™** ("See the difference. Make the choice." · "Compare. Decide. Execute."). Gopher Flow ships it as its built-in `clear-pick` skill with a shared page template (Gopher Flow commit `ecc8ac7`).

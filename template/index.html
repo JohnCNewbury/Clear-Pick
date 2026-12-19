@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clear Pick™: TITLE</title>
+<meta name="claude:search" content="A Clear Pick™ decision page: today's screen beside lettered options, with a Save pick button for each question.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nunito:wght@600;700;800;900&display=swap">
+<style>
+:root{--navy:#002461;--green:#33D975;--green-deep:#12b76a;--bg:#0B1A2B;--panel:#12263d;--ink:#eaf1fb;--muted:#9fb0c8;--line:rgba(255,255,255,.13);--bad:#ff9a91;--warn:#ffd27a;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+main{max-width:1240px;margin:0 auto;padding:28px 18px 60px}
+h1{font-size:34px;line-height:1.1;font-weight:900;margin:0 0 8px}
+.lead{color:var(--muted);max-width:70ch;margin:0 0 22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}
+.opt{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+.opt.rec{border-color:var(--green)}
+.opt h2{font-size:17px;font-weight:900;margin:0 0 2px}
+.opt .tag{display:inline-block;font-size:12px;font-weight:800;color:var(--navy);background:var(--green);border-radius:99px;padding:2px 9px;margin-left:6px;vertical-align:2px}
+.opt>p{margin:4px 0 0;font-size:14px;color:var(--muted)}
+.bar{margin-top:26px;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:16px}
+.bar h2{font-size:20px;font-weight:900;margin:0 0 10px}
+.btns{display:flex;flex-wrap:wrap;gap:8px}
+.btns button,.save{min-height:44px;padding:0 18px;border-radius:12px;font:800 15px Nunito,sans-serif;cursor:pointer}
+.btns button{background:rgba(255,255,255,.07);color:var(--ink);border:1px solid var(--line)}
+.btns button[aria-pressed=true]{background:var(--green);color:var(--navy);border-color:var(--green)}
+textarea{width:100%;margin:12px 0;min-height:70px;font:16px Nunito,sans-serif;color:var(--ink);background:rgba(255,255,255,.055);border:1px solid var(--line);border-radius:12px;padding:10px}
+.save{background:linear-gradient(180deg,var(--green),var(--green-deep));color:var(--navy);border:0}
+.save:disabled{background:rgba(255,255,255,.07);color:#7f90a8;cursor:default}
+.saved{margin:10px 0 0;font-size:14px;color:var(--muted)}
+button:focus-visible,textarea:focus-visible{outline:3px solid var(--green);outline-offset:2px}
+.note{font-size:13px;color:var(--muted);margin-top:14px}
+.opt img{display:block;width:100%;border-radius:12px;margin-top:10px;border:1px solid var(--line)}
+.q{margin-top:40px}.q>h2{font-size:24px;font-weight:900;margin:0 0 4px}.q>p{color:var(--muted);margin:0 0 14px;max-width:75ch}
+.brand{font-size:13px;font-weight:800;color:var(--green);letter-spacing:.02em;margin:0 0 6px}
+footer{max-width:1240px;margin:0 auto;padding:0 18px 30px;font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+<!--
+  Clear Pick™ page. Copy it, then fill in every CAPS part. One <section class="q"> per decision: Today first, then
+  A, B, C (one to three options), one of them marked Recommended. Every picture is the real screen, from the code,
+  with the same data in each. data-q is the pick's id: lowercase words joined by hyphens, unique on the page; the
+  textarea's id is "note-" + the same id. Saved picks land in the page's db, collection "rulings", one doc per data-q.
+-->
+<main>
+<p class="brand">Clear Pick™ · See the difference. Make the choice.</p>
+<h1>TITLE</h1>
+
+<section class="q"><h2>QUESTION</h2><p>WHAT CHANGES, IN PLAIN WORDS.</p><div class="grid">
+<section class="opt"><h2>Today</h2><p>HOW IT IS NOW.</p><img src="today.png" alt="Today" loading="lazy"></section>
+<section class="opt rec"><h2>A<span class=tag>Recommended</span></h2><p>WHAT A DOES.</p><img src="a.png" alt="A" loading="lazy"></section>
+<section class="opt"><h2>B</h2><p>WHAT B DOES.</p><img src="b.png" alt="B" loading="lazy"></section>
+</div><p class="note">Why A: ONE LINE.</p>
+<section class="bar" data-q="QUESTION-ID" data-question="QUESTION"><h2>Your pick</h2><div class="btns"><button data-v="Today">Today</button><button data-v="A">A</button><button data-v="B">B</button></div><textarea id="note-QUESTION-ID" placeholder="Anything to add (optional)"></textarea><button class="save" disabled>Save pick</button><p class="saved" aria-live="polite"></p></section></section>
+</main>
+<footer>Clear Pick™ · Compare. Decide. Execute. · Copyright © 2026 John C. Newbury. All rights reserved.</footer>
+<script>
+(function(){
+  var bars=[].slice.call(document.querySelectorAll('.bar'));
+  var dbRef=null, me=null;
+  function fmt(iso){try{return new Date(iso).toLocaleString(undefined,{month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})}catch(e){return iso}}
+  bars.forEach(function(bar){
+    var choice=null, btns=[].slice.call(bar.querySelectorAll('.btns button')), save=bar.querySelector('.save'), out=bar.querySelector('.saved');
+    btns.forEach(function(b){b.setAttribute('aria-pressed','false');b.addEventListener('click',function(){
+      choice=b.getAttribute('data-v');btns.forEach(function(x){x.setAttribute('aria-pressed',String(x===b))});save.disabled=!dbRef;
+      if(!dbRef)out.textContent='Saving is not available in this view. Tell me your pick in chat.';})});
+    save.addEventListener('click',function(){
+      if(!dbRef||!choice)return; save.disabled=true; out.textContent='Saving…';
+      var q=bar.getAttribute('data-q');
+      dbRef.collection('rulings').doc(q).set({decision:choice,question:bar.getAttribute('data-question'),note:document.getElementById('note-'+q).value,at:new Date().toISOString(),by:me||''})
+        .then(function(){out.textContent='Saved.';save.disabled=false})
+        .catch(function(e){out.textContent='Not saved ('+(e&&e.code||'error')+'). Tell me your pick in chat.';save.disabled=false});
+    });
+    bar._show=function(d){if(!d)return;btns.forEach(function(x){x.setAttribute('aria-pressed',String(x.getAttribute('data-v')===d.decision))});choice=d.decision;
+      out.textContent='Saved pick: '+d.decision+(d.note?' · "'+d.note+'"':'')+' · '+fmt(d.at);};
+  });
+  if(!window.claude||!window.claude.use)return;
+  Promise.all([window.claude.use('db'),window.claude.use('user')]).then(function(r){
+    dbRef=r[0]; var u=r[1];
+    if(u&&u.id)u.id().then(function(id){me=id}).catch(function(){});
+    if(!dbRef)return;
+    bars.forEach(function(bar){if(bar.querySelector('[aria-pressed="true"]'))bar.querySelector('.save').disabled=false;});
+    dbRef.collection('rulings').onSnapshot(function(snap){
+      (snap.docs||[]).forEach(function(d){var data=d.data?d.data():d.data;var id=d.id;
+        bars.forEach(function(bar){if(bar.getAttribute('data-q')===id)bar._show(data)})});
+    });
+  }).catch(function(){});
+})();
+</script>
+</body>
+</html>

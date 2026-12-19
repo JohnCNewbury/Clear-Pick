@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you refer to this methodology, please cite it as below."
+title: "Clear Pick™: a visual-first AI decision-making methodology"
+type: software
+authors:
+  - family-names: Newbury
+    given-names: John C.
+abstract: >-
+  Clear Pick™ presents the existing interface alongside visually rendered
+  alternatives, enabling direct comparison and informed selection before
+  implementation. Compare. Decide. Execute.
+keywords:
+  - decision-making
+  - user interface
+  - AI assistants
+  - design review
+date-released: 2026-12-19
+repository-code: "https://github.com/JohnCNewbury/Clear-Pick"
+license-url: "https://github.com/JohnCNewbury/Clear-Pick/blob/main/LICENSE"
