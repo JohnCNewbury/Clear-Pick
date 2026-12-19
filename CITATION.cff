@@ -14,6 +14,7 @@ keywords:
   - user interface
   - AI assistants
   - design review
+version: 1.0.0
 date-released: 2026-12-19
 repository-code: "https://github.com/JohnCNewbury/Clear-Pick"
 license: Apache-2.0
