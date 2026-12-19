@@ -3,6 +3,7 @@
 ## Unreleased
 
 - 2026-12-19: Packaged as a standalone repository: README, METHODOLOGY, platform-neutral SKILL, page template, TRADEMARK, AUTHORS, CITATION.
+- 2026-12-19: Licensed under the Apache License 2.0, with a NOTICE crediting John C. Newbury (John's choice). The Clear Pick™ name stays his trademark.
 
 ## History before this repository
 

@@ -1,6 +1,6 @@
 # The Clear Pick™ Methodology
 
-*Created by John C. Newbury. Copyright © 2026 John C. Newbury. All rights reserved.*
+*Created by John C. Newbury. Copyright © 2026 John C. Newbury. Licensed under the Apache License 2.0.*
 
 ## Foundational principle
 

@@ -7,7 +7,7 @@ description: Use before any change someone would see on a screen, even an obviou
 
 **See the difference. Make the choice.**
 
-Clear Pick™ is John C. Newbury's method for deciding a change to a screen: the decision-maker sees the screen as it is beside the screens it could become, and picks. Nobody has to imagine a change from a description. Copyright © 2026 John C. Newbury. All rights reserved.
+Clear Pick™ is John C. Newbury's method for deciding a change to a screen: the decision-maker sees the screen as it is beside the screens it could become, and picks. Nobody has to imagine a change from a description. Copyright © 2026 John C. Newbury. Licensed under the Apache License 2.0; Clear Pick™ is a trademark of John C. Newbury.
 
 ## When
 

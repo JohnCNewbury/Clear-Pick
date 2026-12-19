@@ -26,6 +26,7 @@ The full method is in [METHODOLOGY.md](METHODOLOGY.md).
 | [TRADEMARK.md](TRADEMARK.md) | How the Clear Pick™ name may be used |
 | [CHANGELOG.md](CHANGELOG.md) | Dated history |
 | [AUTHORS.md](AUTHORS.md) · [CITATION.cff](CITATION.cff) | Authorship and how to cite |
+| [LICENSE](LICENSE) · [NOTICE](NOTICE) | Apache License 2.0, and the credit every copy keeps |
 
 ## Origin & Adoption
 
@@ -35,6 +36,8 @@ John C. Newbury developed Clear Pick™ in December 2026 while directing AI codi
 
 ## Licence and trademark
 
-Copyright © 2026 John C. Newbury. All rights reserved. See [LICENSE](LICENSE).
+Copyright © 2026 John C. Newbury. The files in this repository are licensed under the [Apache License 2.0](LICENSE); keep the [NOTICE](NOTICE) file with any copy.
+
+The licence covers the files, not the name.
 
 Clear Pick™ is a trademark of John C. Newbury. See [TRADEMARK.md](TRADEMARK.md).
